@@ -1,0 +1,29 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.Student>
+<h2>Students</h2>
+
+<a asp-action="Create">Create Student</a>
+
+<table border="1">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Email</td>
+            <td>Password</td>
+            <td>Action</td>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var student in Model)
+        {
+               <tr>
+                   <td>@student.Name</td>
+                   <td>@student.Email</td>
+                   <td>@student.Password</td>
+                   <td>
+                       <a asp-action="Edit" asp-route-id="@student.Id">Edit</a>
+                       <a asp-action="Delete" asp-route-id="@student.Id">Delete</a>
+                   </td>
+               </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,11 @@
+﻿@model char
+<form asp-controller="Account" asp-action="Login" method="post">
+    <input type="hidden" name="user" value="@Model"/>
+    <label>Email</label>
+    <input name="Email"/>
+    <br/>
+    <label>Password</label>
+    <input name="Password"/>
+    <br/>
+    <button type="submit">Submit</button>
+</form>

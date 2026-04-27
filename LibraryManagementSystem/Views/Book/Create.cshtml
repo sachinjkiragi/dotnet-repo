@@ -1,0 +1,20 @@
+﻿@model LibraryManagementSystem.Models.Book;
+
+<h2>Add Book</h2>
+
+<form asp-action="Create" method="post">
+    <label>Title</label>
+    <input asp-for="Title"/>
+    <br/>
+
+    <label>Author</label>
+    <input asp-for="Author"/>
+    <br/>
+
+    <label>Quantity</label>
+    <input asp-for="Quantity"/>
+    <br/>
+
+    <button type="submit">Save</button>
+
+</form>

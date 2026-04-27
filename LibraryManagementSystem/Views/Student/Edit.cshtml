@@ -1,0 +1,12 @@
+﻿@model LibraryManagementSystem.Models.Student
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id"/>
+    <label>Name</label>
+    <input asp-for="Name"/>
+    <br/>
+    <label>Email</label>
+    <input asp-for="Email"/>
+    <br/>
+    <button type="submit">Save</button>
+</form>
