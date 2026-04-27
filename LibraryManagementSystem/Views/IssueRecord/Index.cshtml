@@ -1,0 +1,37 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.IssueRecord>;
+
+    <h2>Issued Records</h2>
+    <a asp-action="Create">Create</a>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Book</th>
+            <th>Student</th>
+            <th>Issued Date</th>
+            <th>Retuned Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var rec in Model)
+        {
+            <tr>
+                <td>@rec.Book.Title</td>
+                <td>@rec.Student.Name</td>
+                <td>@rec.IssuedDate</td>
+                @if(rec.ReturnedDate == null)
+                {
+                    <td>
+                        <form asp-action="Return" method="post">
+                            <input type="hidden" name="Id" value="@rec.Id"/>
+                            <button type="submit">Return</button>
+                        </form>
+                    </td>
+                }
+                else{
+                    <td>@rec.ReturnedDate</td>
+                }
+
+            </tr>
+        }
+    </tbody>
+</table>

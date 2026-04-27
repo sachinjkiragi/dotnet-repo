@@ -1,0 +1,28 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.IssueRecord>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Book</th>
+            <th>Issue Date</th>
+            <th>Returned Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var issue in Model)
+        {
+            <tr>
+                <td>@issue.Book.Title</td>
+                <td>@issue.IssuedDate</td>
+                    @if(issue.ReturnedDate == null)
+                    {
+                        <td>Not Returned</td>
+                    }
+                    else
+                    {
+                        <td>@issue.ReturnedDate</td>
+                    }
+            </tr>
+        }
+    </tbody>
+</table>

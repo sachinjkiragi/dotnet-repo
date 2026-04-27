@@ -1,0 +1,26 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.Book>
+
+<h2>Books</h2>
+
+<a asp-controller="Book" asp-action="Create">Add New Book</a>
+
+<table border="1">
+    <tr>
+        <th>@Html.DisplayNameFor(model => model.Title)</th>
+        <th>@Html.DisplayNameFor(model => model.Author)</th>
+        <th>@Html.DisplayNameFor(model => model.Quantity)</th>
+        <th>Action</th>
+    </tr>
+    @foreach(var book in Model)
+    {
+        <tr>
+            <td>@book.Title</td>
+            <td>@book.Author</td>
+            <td>@book.Quantity</td>
+            <td>
+                <a asp-route-id="@book.Id" asp-action="Edit">Edit</a>
+                <a asp-route-id="@book.Id" asp-action="Delete">Delete</a>
+            </td>
+        </tr>
+    }
+</table>
